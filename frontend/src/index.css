@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* U-Commerce Color Palette */
+    --background: 45 100% 96%; /* #FFF9E6 - Soft yellow background */
+    --foreground: 0 0% 12%; /* #1E1E1E - Main text */
+
+    --card: 0 0% 100%; /* White cards */
+    --card-foreground: 0 0% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 12%;
+
+    --primary: 43 89% 61%; /* #F4C542 - Main yellow accent */
+    --primary-foreground: 0 0% 12%;
+
+    --secondary: 45 100% 96%; /* Soft yellow secondary */
+    --secondary-foreground: 0 0% 12%;
+
+    --muted: 45 60% 90%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 43 89% 61%;
+    --accent-foreground: 0 0% 12%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 45 40% 88%;
+    --input: 45 40% 88%;
+    --ring: 43 89% 61%;
+
+    --radius: 1rem;
+
+    /* Custom shadows */
+    --shadow-soft: 0 2px 8px rgba(244, 197, 66, 0.1);
+    --shadow-medium: 0 4px 16px rgba(244, 197, 66, 0.15);
+    --shadow-strong: 0 8px 24px rgba(244, 197, 66, 0.2);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+  
+  .shadow-medium {
+    box-shadow: var(--shadow-medium);
+  }
+  
+  .shadow-strong {
+    box-shadow: var(--shadow-strong);
+  }
+
+  .hover-scale {
+    @apply transition-transform duration-200 hover:scale-105;
+  }
+
+  .hover-lift {
+    @apply transition-all duration-200 hover:-translate-y-1 hover:shadow-medium;
+  }
+}
